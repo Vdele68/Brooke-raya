@@ -205,6 +205,37 @@
   .windmill{position:absolute;right:4px;top:96px;width:64px;height:110px;z-index:1;opacity:.85}
   .windmill .blades{transform-origin:35px 30px;animation:spin 6s linear infinite}
   .barnbg{position:absolute;left:-10px;top:112px;width:78px;z-index:1;opacity:.9}
+
+  /* ===== Party program ===== */
+  .prog-sec{background:linear-gradient(180deg,#fbf6e9,#f3ecd8)}
+  .ptabs{display:flex;gap:6px;margin-top:22px;background:#e9dcc0;border-radius:16px;padding:5px;position:relative;z-index:2}
+  .ptabs button{flex:1;border:none;background:none;border-radius:12px;padding:11px 4px;font-family:'Fredoka',sans-serif;font-weight:600;font-size:14px;color:#5a3d28;cursor:pointer;transition:.25s}
+  .ptabs button.on{background:#c8343a;color:#fff;box-shadow:0 3px 0 #922024}
+  .ppanel{display:none;text-align:left;margin-top:16px;position:relative;z-index:2}
+  .ppanel.on{display:block;animation:pop .45s}
+  .tl{position:relative;padding-left:26px}
+  .tl:before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:3px;background:repeating-linear-gradient(180deg,#c9a167 0 8px,transparent 8px 14px)}
+  .ti{position:relative;background:#fffdf6;border:2px solid #ecd9b2;border-radius:16px;padding:10px 14px;margin-bottom:10px;box-shadow:0 4px 10px rgba(90,61,40,.08)}
+  .ti:before{content:attr(data-i);position:absolute;left:-30px;top:10px;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid #c8343a;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .ti .t{font-family:'Fredoka',sans-serif;font-weight:600;color:#c8343a;font-size:13px;letter-spacing:.5px}
+  .ti b{display:block;font-family:'Fredoka',sans-serif;font-weight:600;font-size:16px;color:#5a3d28;margin-top:1px}
+  .ti span{display:block;font-size:13.5px;line-height:1.45;margin-top:2px}
+  .ti.hl{background:#fff4f2;border-color:#f0b9b4}
+  .pnote{font-size:12.5px;opacity:.75;text-align:center;margin-top:6px}
+  .award{display:flex;gap:12px;align-items:center;background:#fffdf6;border:2px dashed #c9a167;border-radius:16px;padding:12px 14px;margin-bottom:10px}
+  .award svg{width:50px;height:50px;flex:none}
+  .award b{display:block;font-family:'Fredoka',sans-serif;font-weight:600;color:#c8343a;font-size:16px}
+  .award span{display:block;font-size:13.5px;line-height:1.45}
+  .ptip{background:#eef6e6;border-radius:16px;padding:12px 16px;margin-top:12px;font-size:14px;line-height:1.55}
+  .ptip b{font-family:'Fredoka',sans-serif;color:#4f7d3a}
+  .score3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+  .score3 div{background:#fff;border:2px solid #ecd9b2;border-radius:14px;padding:10px 6px;text-align:center;font-size:12px;line-height:1.35}
+  .score3 strong{display:block;font-family:'Fredoka',sans-serif;font-size:22px;color:#c8343a}
+  .games h4{font-family:'Fredoka',sans-serif;font-weight:700;color:#4f7d3a;font-size:15px;letter-spacing:1px;margin:14px 0 8px}
+  .game{display:flex;gap:12px;align-items:flex-start;background:#fffdf6;border:2px solid #ecd9b2;border-radius:16px;padding:10px 14px;margin-bottom:8px}
+  .game .gi{font-size:26px;line-height:1}
+  .game b{display:block;font-family:'Fredoka',sans-serif;font-weight:600;color:#5a3d28;font-size:15.5px}
+  .game span{display:block;font-size:13.5px;line-height:1.45}
   /* ===== Thank-you page ===== */
   .thanks{position:fixed;inset:0;z-index:55;background:radial-gradient(circle at 50% 35%,#fffcf3,#e9f1dc);display:none;align-items:center;justify-content:center;text-align:center;padding:30px 24px;overflow:auto}
   .thanks.show{display:flex;animation:fade .5s}
@@ -462,6 +493,9 @@
       <a class="btn solid" href="#rsvp">✈ RSVP</a>
       <a class="btn ghost" href="#wish">💌 Send a Wish</a>
     </div>
+    <div class="btns" style="margin-top:10px">
+      <a class="btn ghost" href="#program">🤠 Party Program</a>
+    </div>
     <div class="farmrow" aria-hidden="true">
       <svg viewBox="0 0 520 150" width="100%" height="150" preserveAspectRatio="xMidYMax meet">
         <rect x="0" y="128" width="520" height="22" fill="url(#gingFoot)"/>
@@ -514,6 +548,37 @@
     </div>
 
     <p class="verse reveal">"Every good and perfect gift is from above."<br><span style="font-size:14px;font-style:normal;opacity:.7">James 1:17</span></p>
+  </section>
+
+  <!-- PARTY PROGRAM -->
+  <section class="prog-sec" id="program">
+    <div class="comb"></div>
+    <h2 class="reveal" style="position:relative;z-index:2">What's Happening at the Farm</h2>
+    <p class="sub reveal" style="position:relative;z-index:2">Here's our party program, plus a costume contest and games for little and big farmers!</p>
+    <div class="ptabs" role="tablist">
+      <button type="button" class="on" data-p="pp1" role="tab">🕘 Program</button>
+      <button type="button" data-p="pp2" role="tab">🤠 Costume Contest</button>
+      <button type="button" data-p="pp3" role="tab">🎯 Games</button>
+    </div>
+    <div class="ppanel on" id="pp1">
+      <div class="tl"><div class="ti hl" data-i="⛪"><div class="t">9:00 AM</div><b>The Christening</b><span>Brooke receives God's blessing at Banga Catholic Church.</span></div><div class="ti" data-i="📸"><div class="t">10:00 AM</div><b>Family photos</b><span>Photos with Brooke, her Ninongs, Ninangs and family.</span></div><div class="ti" data-i="🐮"><div class="t">11:00 AM</div><b>Barnyard welcome</b><span>Arrive at the reception, visit the photo booth and sign up for the costume contest.</span></div><div class="ti" data-i="🙏"><div class="t">11:30 AM</div><b>Opening prayer and welcome</b></div><div class="ti" data-i="🌽"><div class="t">11:45 AM</div><b>Farm-to-table lunch</b><span>Grab a plate and enjoy!</span></div><div class="ti" data-i="🥚"><div class="t">12:30 PM</div><b>Kids' farm games</b><span>Egg and Spoon Race, Pin the Tail on the Piggy, Hay Hunt and Feed the Cow.</span></div><div class="ti hl" data-i="🤠"><div class="t">1:00 PM</div><b>Best Farm Costume parade</b><span>Walk the barnyard runway and show us your best animal sound!</span></div><div class="ti" data-i="🥛"><div class="t">1:20 PM</div><b>Family farm games</b><span>Milk the Cow, Name That Animal Sound and How Well Do You Know Brooke?</span></div><div class="ti" data-i="🎬"><div class="t">1:45 PM</div><b>Brooke's first year video</b><span>A look back at her sweetest moments, with a message from Mommy and Daddy.</span></div><div class="ti hl" data-i="🎂"><div class="t">2:00 PM</div><b>Cake and Happy Birthday</b><span>Sing with us as Brooke blows her very first candle.</span></div><div class="ti" data-i="💌"><div class="t">2:15 PM</div><b>Blessings from the godparents</b></div><div class="ti" data-i="🏆"><div class="t">2:30 PM</div><b>Awarding and raffle</b><span>Costume winners, game winners and lucky raffle prizes.</span></div><div class="ti" data-i="🎁"><div class="t">2:45 PM</div><b>Group photo and giveaways</b><span>One big farm family photo, then take home a little thank-you.</span></div></div>
+      <p class="pnote">Times are a guide and may shift a little on the day.</p>
+    </div>
+    <div class="ppanel" id="pp2">
+      <div class="ptip"><b>Come dressed as a farmer, cowboy, cowgirl or any farm animal!</b> Sign up at the costume table when you arrive and get your contestant number. The parade starts at 1:00 PM.</div>
+      <h4 style="font-family:'Fredoka',sans-serif;font-weight:700;color:#4f7d3a;font-size:15px;letter-spacing:1px;margin:16px 0 8px">4 AWARDS TO WIN</h4>
+      <div class="award"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#beeS"/></svg><div><b>Cutest Little Farmer</b><span>Kids 0 to 6 years</span></div></div><div class="award"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#pigS"/></svg><div><b>Best Barnyard Animal</b><span>Kids 7 to 12 years</span></div></div><div class="award"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#sheepS"/></svg><div><b>Best Farm Family Squad</b><span>Families or groups of 3 or more in matching farm looks</span></div></div><div class="award"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#cowS"/></svg><div><b>Best Grown-up Farmer or Animal</b><span>Teens and adults</span></div></div>
+      <h4 style="font-family:'Fredoka',sans-serif;font-weight:700;color:#4f7d3a;font-size:15px;letter-spacing:1px;margin:16px 0 0">HOW WE JUDGE</h4>
+      <div class="score3"><div><strong>40</strong>Creativity and effort (homemade counts extra!)</div><div><strong>30</strong>Farm theme</div><div><strong>30</strong>Runway confidence and animal sound</div></div>
+      <div class="ptip"><b>Costume ideas:</b> straw hat and bandana, overalls, gingham shirt, cow print, piggy ears and nose, sheep fluff, chick wings. Simple and cute is perfect!</div>
+    </div>
+    <div class="ppanel games" id="pp3">
+      <h4>ROUND 1: KIDS (12:30 PM)</h4>
+      <div class="game"><div class="gi" aria-hidden="true">🥚</div><div><b>Egg and Spoon Race</b><span>Carry an egg on a spoon to the barn and back without dropping it.</span></div></div><div class="game"><div class="gi" aria-hidden="true">🐷</div><div><b>Pin the Tail on the Piggy</b><span>Blindfolded, stick the curly tail on our big pig.</span></div></div><div class="game"><div class="gi" aria-hidden="true">🌾</div><div><b>Hay Hunt</b><span>Dig through the hay to find hidden eggs with treats.</span></div></div><div class="game"><div class="gi" aria-hidden="true">🐄</div><div><b>Feed the Cow</b><span>Toss bean bags into the hungry cow's mouth.</span></div></div>
+      <h4>ROUND 2: FAMILIES AND GROWN-UPS (1:20 PM)</h4>
+      <div class="game"><div class="gi" aria-hidden="true">🥛</div><div><b>Milk the Cow</b><span>Squeeze the most "milk" from our glove cow in 1 minute.</span></div></div><div class="game"><div class="gi" aria-hidden="true">🔊</div><div><b>Name That Animal Sound</b><span>Hear the sound, shout the animal first.</span></div></div><div class="game"><div class="gi" aria-hidden="true">💗</div><div><b>How Well Do You Know Brooke?</b><span>10 quick questions about her first year.</span></div></div>
+      <div class="ptip"><b>Every little player gets a treat,</b> and winners take home a prize!</div>
+    </div>
   </section>
 
   <!-- GODPARENTS -->
@@ -902,7 +967,7 @@ document.querySelectorAll('section h2').forEach(h=>sio.observe(h));
 
 // ===== Personal invitations: link ends with #Ate-Bella =====
 const BASE_LINK = "https://vdele68.github.io/Brooke-raya/farm/";
-const RESERVED = ['rsvp','wish','make-links',''];
+const RESERVED = ['rsvp','wish','make-links','','program'];
 // Link format: #Ate-Bella  or with a custom note: #Ate-Bella|Your%20note
 function parseHash(){
   let h=(location.hash||'').slice(1); try{ h=decodeURIComponent(h); }catch(e){}
@@ -1041,6 +1106,13 @@ document.getElementById('resetIce').addEventListener('click',()=>{ document.getE
 
 // strawberry confetti when RSVP / blessing sent
 
+
+// party program tabs
+document.querySelectorAll('.ptabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.ptabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.ppanel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
+  try{ sfx('pop'); }catch(e){}
+}));
 </script>
 </body>
 </html>
