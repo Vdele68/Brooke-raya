@@ -431,6 +431,19 @@
   .env-seal{background:radial-gradient(circle at 35% 30%,#ef6a5e,#b72a20)}
   .unit .n{color:var(--honey);font-family:'DM Serif Display',serif}
   footer .scene{max-width:400px}
+
+  /* ===== Bingo sing-along ===== */
+  .bingo-sec{background:linear-gradient(180deg,#fffdf8,#fdf1e4)}
+  .tiles{display:flex;justify-content:center;gap:9px;margin-top:20px;position:relative;z-index:2}
+  .tile{width:54px;height:62px;border:none;border-radius:14px;font-family:'DM Serif Display',serif;font-size:34px;color:#fff;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .15s}
+  .tile:nth-child(1){background:#D3372B}.tile:nth-child(2){background:#F2B92E}.tile:nth-child(3){background:#7DAA45}.tile:nth-child(4){background:#E8763A}.tile:nth-child(5){background:#5FA3C9}
+  .tile.hop{animation:hop .42s ease}
+  .tile.clap{background:#fff!important;color:#c9a074;box-shadow:0 5px 0 #e8d5bd,inset 0 0 0 2px #e8d5bd}
+  @keyframes hop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-18px) scale(1.12)}70%{transform:translateY(2px) scale(.96)}100%{transform:none}}
+  .lyrics{margin-top:18px;background:#fffaf2;border:2px dashed #f0b98f;border-radius:18px;padding:14px 16px;font-size:15px;line-height:1.7;color:var(--brown);position:relative;z-index:2}
+  .lyrics b{font-family:'DM Serif Display',serif;font-weight:400;color:var(--honey);font-size:17px;letter-spacing:1px}
+  .bingo-play{margin-top:16px}
+  .dog{font-size:40px;display:inline-block;animation:sway 2.4s ease-in-out infinite}
 </style>
 </head>
 <body>
@@ -610,6 +623,7 @@
     <div class="btns" style="margin-top:10px">
       <a class="btn ghost" href="#program">🤠 Party Program</a>
       <a class="btn ghost" href="#outfit">👒 What to Wear</a>
+      <a class="btn ghost" href="#bingo">🐶 Sing B-I-N-G-O</a>
     </div>
     <div class="artrow" aria-hidden="true">
       <img src="art/hay.png" style="left:-12px;width:100px" alt="">
@@ -670,6 +684,22 @@
       <h4>ROUND 2: FAMILIES AND GROWN-UPS (4:20 PM)</h4>
       <div class="game"><div class="gi" aria-hidden="true">🥛</div><div><b>Milk the Cow</b><span>Squeeze the most "milk" from our glove cow in 1 minute.</span></div></div><div class="game"><div class="gi" aria-hidden="true">🔊</div><div><b>Name That Animal Sound</b><span>Hear the sound, shout the animal first.</span></div></div><div class="game"><div class="gi" aria-hidden="true">💗</div><div><b>How Well Do You Know Brooke Raya?</b><span>Fun questions about her first year.</span></div></div>
       <div class="ptip"><b>Every little player gets a treat,</b> and winners take home a prize!</div>
+    </div>
+  </section>
+
+  <!-- BINGO SING-ALONG -->
+  <section class="bingo-sec" id="bingo">
+    <div class="comb"></div>
+    <h2 class="reveal" style="position:relative;z-index:2">Farm Sing-Along</h2>
+    <p class="sub reveal" style="position:relative;z-index:2">Sing B-I-N-G-O with Brooke Raya! Tap play and watch the letters hop, or tap each letter yourself. <span class="dog" aria-hidden="true">🐶</span></p>
+    <div class="tiles" aria-label="B I N G O letters">
+      <button type="button" class="tile">B</button><button type="button" class="tile">I</button><button type="button" class="tile">N</button><button type="button" class="tile">G</button><button type="button" class="tile">O</button>
+    </div>
+    <button type="button" class="btn solid bingo-play" id="bingoPlay">▶ Play B-I-N-G-O</button>
+    <div class="lyrics reveal">
+      There was a farmer had a dog,<br>and Bingo was his name-o.<br>
+      <b>B-I-N-G-O! B-I-N-G-O! B-I-N-G-O!</b><br>And Bingo was his name-o!
+      <p style="font-size:12.5px;opacity:.75;margin-top:8px">Party tip: each round, swap one more letter for a clap 👏</p>
     </div>
   </section>
 
@@ -1016,7 +1046,7 @@ const SFX={
 function sfx(name){ if(soundOn && ctx) try{ SFX[name](); }catch(e){} }
 
 // Playlist: real MP3 files (loud, reliable on phones; ignore the iPhone silent switch).
-const SONGS=[{name:'Old MacDonald Had a Farm',src:'../audio/old-macdonald.mp3'},{name:'Happy Birthday',src:'../audio/happy-birthday.mp3'},{name:'Twinkle Twinkle Little Star',src:'../audio/twinkle.mp3'},{name:'Barnyard Waltz',src:'../audio/strawberry-waltz.mp3'}];
+const SONGS=[{name:'B-I-N-G-O',src:'../audio/bingo.mp3'},{name:'Old MacDonald Had a Farm',src:'../audio/old-macdonald.mp3'},{name:'Happy Birthday',src:'../audio/happy-birthday.mp3'},{name:'Twinkle Twinkle Little Star',src:'../audio/twinkle.mp3'},{name:'Barnyard Waltz',src:'../audio/strawberry-waltz.mp3'}];
 let songIdx=0; const bgm=new Audio(); bgm.preload='auto'; bgm.volume=1; bgm.src=SONGS[0].src;
 bgm.addEventListener('ended',()=>{ songIdx=(songIdx+1)%SONGS.length; bgm.src=SONGS[songIdx].src; if(soundOn){ bgm.play().catch(()=>{}); showSong(); } });
 function stopSong(){ try{ bgm.pause(); }catch(e){} }
@@ -1059,7 +1089,7 @@ document.querySelectorAll('section h2').forEach(h=>sio.observe(h));
 
 // ===== Personal invitations: link ends with #Ate-Bella =====
 const BASE_LINK = "https://vdele68.github.io/Brooke-raya/farm/";
-const RESERVED = ['rsvp','wish','make-links','','program'];
+const RESERVED = ['rsvp','wish','make-links','','program','outfit','bingo'];
 // Link format: #Ate-Bella  or with a custom note: #Ate-Bella|Your%20note
 function parseHash(){
   let h=(location.hash||'').slice(1); try{ h=decodeURIComponent(h); }catch(e){}
@@ -1113,7 +1143,8 @@ function messageFor(name){
 }
 let GUEST = guestFromHash();
 function personalize(){
-  const {name,note}=parseHash(); GUEST=name;
+  const ph=parseHash(); if(!ph.name && GUEST && RESERVED.includes((location.hash||'').slice(1).toLowerCase())) return;
+  const {name,note}=ph; GUEST=name;
   const tn=document.getElementById('toName'); if(tn) tn.textContent = GUEST || 'Our Dear Guest';
   const dear=document.getElementById('dear'), per=document.getElementById('personal');
   if(GUEST){
@@ -1212,6 +1243,25 @@ document.querySelectorAll('section h2').forEach(h=>{
   d.innerHTML='<img class="l" src="art/leaf.png" alt=""><img class="h" src="art/heart.png" alt=""><img src="art/leaf.png" alt="">';
   h.insertAdjacentElement('afterend',d);
 });
+
+// ===== Bingo sing-along: letters hop in time with the song =====
+(function(){
+  const T=[8.644, 9.153, 9.661, 10.169, 10.678, 11.695, 12.203, 12.712, 13.22, 13.729, 14.746, 15.254, 15.763, 16.271, 16.78, 30.508, 31.017, 31.525, 32.034, 32.542, 33.559, 34.068, 34.576, 35.085, 35.593, 36.61, 37.119, 37.627, 38.136, 38.644], tiles=[...document.querySelectorAll('.tile')], NOTES=[659,659,698,698,698];
+  function hop(k){ const t=tiles[k]; t.classList.remove('hop'); void t.offsetWidth; t.classList.add('hop'); }
+  tiles.forEach((t,k)=>t.addEventListener('click',e=>{ e.stopPropagation(); if(!unlocked) unlock(); hop(k); try{ tone(NOTES[k]*(k%2?1.12:1),0,.4,.16); }catch(_){} }));
+  let next=0;
+  bgm.addEventListener('timeupdate',()=>{
+    if(!/bingo/.test(bgm.src)) return;
+    const ct=bgm.currentTime;
+    if(ct<0.3) next=0;
+    while(next<T.length && ct>=T[next]-0.05){ hop(next%5); next++; }
+  });
+  bgm.addEventListener('seeked',()=>{ next=T.findIndex(x=>x>bgm.currentTime); if(next<0) next=T.length; });
+  document.getElementById('bingoPlay').addEventListener('click',e=>{
+    e.stopPropagation(); if(!unlocked) unlock();
+    songIdx=0; bgm.src=SONGS[0].src; next=0; if(!soundOn) setSound(true); musicLoop(); showSong();
+  });
+})();
 </script>
 </body>
 </html>
